@@ -1,0 +1,132 @@
+<html>
+
+<head>
+	<title>{{ plan.dates }} (Scripting)</title>
+	<style>
+		* {
+			font-family: Verdana, Arial;
+			font-size: 16pt;
+		}
+
+		body {
+			padding: 0;
+			margin: 0;
+		}
+
+		table#plan {
+			width: 100%;
+			border-top: solid 3px black;
+			border-bottom: solid 3px black;
+			padding: 0;
+			border-collapse: collapse;
+		}
+
+		table#plan tr {
+			page-break-inside: avoid;
+		}
+
+		table#plan td {
+			border-bottom: solid 1px #999999;
+			padding: 12px;
+			vertical-align: top;
+		}
+
+		table#plan .item {
+			padding-top: 6px;
+			padding-bottom: 6px;
+		}
+
+		table#plan .item_title {
+			font-weight: bold;
+		}
+
+		table#plan .item_leader {
+			font-size: 12pt;
+			color: #444;
+			margin-top: 2px;
+		}
+
+		table#plan .song {
+			font-style: italic;
+		}
+
+		table#plan .description {
+			font-size: 12pt;
+			white-space: pre-wrap;
+		}
+
+		table#plan .odd {
+			background-color: #ddd;
+		}
+
+		.plan_dates {
+			text-align: center;
+			font-weight: bold;
+			font-size: 16pt;
+		}
+	</style>
+</head>
+
+<body>
+	<table width="100%">
+		<tr>
+			<td class="plan_dates" width="100%">{{ plan.dates }}</td>
+		</tr>
+	</table>
+
+	<table id="plan">
+		<tbody>
+			{% for item in plan.items %}
+			{% if item.item_type != 'Header' %}
+			{% assign has_scripting_note = false %}
+			{% for note in item.notes %}
+			{% if note.category_name == "Scripting" and note.note != blank %}
+			{% assign has_scripting_note = true %}
+			{% endif %}
+			{% endfor %}
+
+			{% if has_scripting_note == true %}
+			<tr class="item {% cycle 'odd', 'even' %}">
+				<td class="item {% if item.song %}song{% endif %}">
+					<span class="item_title">{{ item.title }}</span>
+					{% assign item_leaders = "" %}
+					{% for assignment in item.assignments %}
+					{% assign team_member_assigned = assignment.team_member_assigned.name | default:
+					assignment.team_member_assigned.full_name | default: assignment.team_member_assigned | default:
+					assignment.person.name | default: assignment.person.full_name | default: assignment.name %}
+					{% assign team_position_name = assignment.team_position.name | default: assignment.position.name |
+					default: assignment.assignable.name | default: assignment.team_position | default:
+					assignment.position %}
+					{% assign leader_display = team_member_assigned | default: team_position_name | default: assignment
+					%}
+					{% if leader_display != blank %}
+					{% if item_leaders != "" %}{% assign item_leaders = item_leaders | append: ", " %}{% endif %}
+					{% assign item_leaders = item_leaders | append: leader_display %}
+					{% endif %}
+					{% endfor %}
+					{% if item_leaders == "" %}
+					{% assign team_member_assigned = item.team_member_assigned.name | default:
+					item.team_member_assigned.full_name | default: item.team_member_assigned %}
+					{% assign team_position_name = item.team_position.name | default: item.team_position %}
+					{% assign leader_display = team_member_assigned | default: team_position_name %}
+					{% if leader_display != blank %}{% assign item_leaders = leader_display %}{% endif %}
+					{% endif %}
+					{% if item_leaders != "" %}<div class="item_leader">{{ item_leaders }}</div>{% endif %}
+					<pre class="description">{{ item.description }}</pre>
+					<pre class="description">{{ item.details }}</pre>
+				</td>
+				<td class="item">
+					{% for note in item.notes %}
+					{% if note.category_name == "Scripting" and note.note != blank %}
+					<pre class="description">{{ note.note }}</pre>{% endif %}
+					{% endfor %}
+				</td>
+			</tr>
+			{% endif %}
+			{% endif %}
+			{% endfor %}
+		</tbody>
+	</table>
+</body>
+
+</html>

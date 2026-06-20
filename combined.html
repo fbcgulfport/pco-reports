@@ -1,0 +1,3035 @@
+<html>
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <title>{{ plan.dates | escape }} Combined Reports</title>
+
+  <style type="text/css">
+  body,
+  div,
+  table,
+  td,
+  th {
+    font-family: VHelvetica, Arial, Verdana;
+    font-size: 14pt;
+  }
+
+  @page mediaPage {
+    size: US-Letter Landscape;
+    margin: 0;
+  }
+
+  @page speakersPage {
+    size: US-Letter Portrait;
+    margin: 0;
+  }
+
+  @page scriptingPage {
+    size: US-Letter Portrait;
+    margin: 0;
+  }
+
+  body {
+    padding: 0;
+    margin: 0;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  .report-copy {
+    padding: 0.35in;
+    margin: 0;
+    box-sizing: border-box;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .report-copy:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .media-copy {
+    page: mediaPage;
+  }
+
+  .speakers-copy,
+  .blank-speakers-copy {
+    page: speakersPage;
+  }
+
+  .scripting-copy {
+    page: scriptingPage;
+  }
+
+  .blank-speakers-copy {
+    min-height: 9.3in;
+  }
+
+  .report_title {
+    font-size: 1.7em;
+    font-weight: bold;
+    text-align: center;
+    border-bottom: dashed 1px black;
+  }
+
+  table#layout {
+    width: 100%;
+  }
+
+  table#layout td {
+    vertical-align: top;
+  }
+
+  .people_sidebar {
+    width: 210px;
+    min-width: 210px;
+    padding-right: 10px;
+    border-right: dashed 1px rgba(0, 0, 0, 0.22);
+  }
+
+  .speakers-copy .people_sidebar {
+    width: 175px;
+    min-width: 175px;
+  }
+
+  .people_sidebar,
+  .people_sidebar div,
+  .people_sidebar td,
+  .people_sidebar th {
+    font-size: 12pt;
+  }
+
+  .plan_area {
+    padding-left: 10px;
+  }
+
+  .sidebar_category {
+    clear: both;
+    border-bottom: solid 1px lightgrey;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 1.2em;
+    width: 100%;
+  }
+
+  .sidebar_category:first-child {
+    margin-top: 0;
+  }
+
+  .sidebar_position {
+    margin-bottom: 5px;
+  }
+
+  .sidebar_position_name {
+    font-size: 0.9em;
+    font-weight: bold;
+  }
+
+  .plan_person {
+    width: auto;
+    font-size: 0.9em;
+    display: block;
+  }
+
+  .icon-question {
+    display: inline-block;
+    color: #fff;
+    text-align: center;
+    font-size: 0.72em;
+    font-weight: 700;
+    background: #4f5f72;
+    border-radius: 999px;
+    width: 1.05em;
+    height: 1.05em;
+    line-height: 1.05em;
+    padding: .08em;
+    vertical-align: 0.08em;
+  }
+
+  table#plan {
+    width: 100%;
+    padding: 0;
+    border-collapse: collapse;
+    border-top: none;
+    border-bottom: none;
+  }
+
+  table#plan th {
+    vertical-align: bottom;
+    border-bottom: solid 1px black;
+    border-right: dashed 1px rgba(0, 0, 0, 0.18);
+    padding: 5px;
+  }
+
+  table#plan td {
+    border-bottom: solid #DDD 1px;
+    border-right: dashed 1px rgba(0, 0, 0, 0.18);
+    padding: 5px;
+    vertical-align: top;
+  }
+
+  table#plan td:last-child,
+  table#plan th:last-child {
+    border-right: none;
+  }
+
+  table#plan .time {
+    width: 60px;
+    text-align: center;
+    padding: 5px;
+  }
+
+  table#plan .header {
+    padding: 4px 10px;
+    font-weight: bold;
+    height: 20px;
+    position: relative;
+    background-color: #D7E2EA;
+    border-bottom: 2px solid #25334D;
+    color: black;
+  }
+
+  table#plan .header-wrapper {
+    page-break-after: avoid;
+    background-color: #D7E2EA;
+  }
+
+  table#plan .item {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  table#plan .item .item--description {
+    font-size: 0.9em;
+    font-weight: normal;
+    white-space: pre-wrap;
+  }
+
+  table#plan .odd {
+    background-color: #eee;
+  }
+
+  table#plan .write_notes {
+    width: 260px;
+    min-width: 260px;
+  }
+
+  table#plan td.write_notes {
+    height: 64px;
+  }
+
+  .plan_item,
+  .plan_media,
+  .plan_song {
+    break-inside: auto;
+  }
+
+  .plan_song .item .title {
+    color: #3c4c8b;
+  }
+
+  .plan_media .item .title {
+    color: #3C8B4F;
+  }
+
+  .scripting-copy * {
+    font-family: Verdana, Arial;
+    font-size: 16pt;
+  }
+
+  .scripting-copy table#plan {
+    width: 100%;
+    border-top: solid 3px black;
+    border-bottom: solid 3px black;
+    padding: 0;
+    border-collapse: collapse;
+  }
+
+  .scripting-copy table#plan tr {
+    page-break-inside: avoid;
+  }
+
+  .scripting-copy table#plan td {
+    border-bottom: solid 1px #999999;
+    border-right: none;
+    padding: 12px;
+    vertical-align: top;
+  }
+
+  .scripting-copy table#plan .item {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .scripting-copy table#plan .item_title {
+    font-weight: bold;
+  }
+
+  .scripting-copy table#plan .item_leader {
+    font-size: 12pt;
+    color: #444;
+    margin-top: 2px;
+  }
+
+  .scripting-copy table#plan .song {
+    font-style: italic;
+  }
+
+  .scripting-copy table#plan .description {
+    font-size: 12pt;
+    white-space: pre-wrap;
+  }
+
+  .scripting-copy table#plan .odd {
+    background-color: #ddd;
+  }
+
+  .scripting-copy .plan_dates {
+    text-align: center;
+    font-weight: bold;
+    font-size: 16pt;
+  }
+
+</style>
+</head>
+<body>
+<section class="report-copy media-copy">
+<table width="100%">
+    <tbody>
+      <tr>
+        <td colspan="3" class="report_title">{{ plan.dates | escape }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table>
+    <tbody>
+      {% for note in plan.notes %}
+      {% if note.category_name == "Focus Points" %}
+      <tr>
+        <td valign="top"><strong>{{ note.category_name | escape }}:</strong></td>
+        <td>{{ note.note }}</td>
+      </tr>
+      {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <br />
+
+  {% assign first_time_id = '' %}
+  {% assign second_time_id = '' %}
+  {% assign first_time_label = '' %}
+  {% assign second_time_label = '' %}
+  {% assign first_time_short = '' %}
+  {% assign second_time_short = '' %}
+  {% for time in plan.plan_times %}
+  {% if forloop.index == 1 %}
+  {% assign first_time_id = time.id %}
+  {% assign first_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign first_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% if forloop.index == 2 %}
+  {% assign second_time_id = time.id %}
+  {% assign second_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign second_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% endfor %}
+
+  {% assign show_both_times = false %}
+  {% if plan.plan_times.size > 1 %}
+  {% for item in plan.items %}
+  {% unless item.item_type == "Header" or item.title contains "Pre-Service Triggers" %}
+  {% assign first_item_time = false %}
+  {% assign second_item_time = false %}
+  {% for item_time in item.times %}
+  {% if item_time.time_id == first_time_id and item_time.excluded? != true %}{% assign first_item_time = true %}{% endif %}
+  {% if item_time.time_id == second_time_id and item_time.excluded? != true %}{% assign second_item_time = true %}{% endif %}
+  {% endfor %}
+  {% if first_item_time != second_item_time %}{% assign show_both_times = true %}{% endif %}
+  {% endunless %}
+  {% endfor %}
+  {% endif %}
+
+  {% assign visible_time_count = 1 %}
+  {% if show_both_times == true %}
+  {% assign visible_time_count = plan.plan_times.size %}
+  {% endif %}
+
+  <table id="layout">
+    <tbody>
+      <tr>
+        <td class="people_sidebar">
+          {% for note in plan.notes %}
+          {% if note.category_name == "Mic Assignments" %}
+          <div class="sidebar_category">Mic Assignments</div>
+          <div class="sidebar_position">{{ note.note }}</div>
+          {% endif %}
+          {% endfor %}
+
+          {% assign base_team = "Speakers" %}
+          <div class="sidebar_category">{{ base_team }}</div>
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name contains base_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% assign position_name = position_source.position %}
+
+          {% capture first_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains first_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains second_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == first_time_id or candidate.category.time.id == first_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+          {% capture second_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains second_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains first_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == second_time_id or candidate.category.time.id == second_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+
+          {% if first_key == second_key or first_key == '' or second_key == '' or second_time_id == '' %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ first_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains first_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ second_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains second_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+
+          {% assign base_team = "Media" %}
+          <div class="sidebar_category">{{ base_team }}</div>
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name contains base_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% assign position_name = position_source.position %}
+
+          {% capture first_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains first_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains second_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == first_time_id or candidate.category.time.id == first_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+          {% capture second_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains second_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains first_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == second_time_id or candidate.category.time.id == second_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+
+          {% if first_key == second_key or first_key == '' or second_key == '' or second_time_id == '' %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ first_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains first_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ second_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains second_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+
+
+          {% assign desired_team = "Worship Singers" %}
+          {% assign category_printed = false %}
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name == desired_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% if category_printed == false %}
+          <div class="sidebar_category">{{ desired_team }}</div>
+          {% assign category_printed = true %}
+          {% endif %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_source.position | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name == desired_team and candidate.position == position_source.position %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">
+              {{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}
+              <div style="font-size: 0.9em">{{ candidate.notes }}</div>
+            </div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+
+          {% assign desired_team = "Band" %}
+          {% assign category_printed = false %}
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name == desired_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% if category_printed == false %}
+          <div class="sidebar_category">{{ desired_team }}</div>
+          {% assign category_printed = true %}
+          {% endif %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_source.position | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name == desired_team and candidate.position == position_source.position %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">
+              {{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}
+              <div style="font-size: 0.9em">{{ candidate.notes }}</div>
+            </div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+        </td>
+
+        <td class="plan_area">
+          <table id="plan">
+            <thead>
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <th class="time">{{ time.starts_at | date: "%m/%d" }}<br />{{ time.starts_at | date: "%l:%M%P" }}</th>
+                {% endif %}
+                {% endfor %}
+                <th></th>
+                <th align="left">Leader</th>
+                <th align="left" class="write_notes">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% assign plan_column_count = visible_time_count | plus: 3 %}
+
+              {% for item in plan.items %}
+              {% unless item.title contains "Pre-Service Triggers" %}
+              {% if item.item_type == "Header" %}
+              <tr class="header-wrapper">
+                <td colspan="{{ plan_column_count }}" class="header">
+                  {{ item.title | escape }}
+                </td>
+              </tr>
+              {% else %}
+              <tr class="{% cycle 'even', 'odd' %} plan_{{ item.item_type | downcase }}">
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item">
+                  {% for item_time in item.times %}
+                  {% if item_time.time_id == time.id and item_time.excluded? != true %}
+                  {{ item_time.actual_time | date: "%l:%M%P" }}
+                  {% endif %}
+                  {% endfor %}
+                </td>
+                {% endif %}
+                {% endfor %}
+
+                <td class="item">
+                  {% if item.item_type == "Song" %}
+                  <span class="title" style="font-weight: bold; font-style:italic;">{{ item.title | escape }}</span>
+                  {% else %}
+                  <span class="title" style="font-weight: bold; ">{{ item.title | escape }}</span>
+                  {% endif %}
+
+                  {% if item.description != blank %}
+                  <div class="item--description">{{ item.description }}</div>
+                  {% endif %}
+                </td>
+
+                <td class="item">
+                  {% for person in item.assignments %}
+                  {{ person.name | escape }}<br />
+                  {% endfor %}
+                </td>
+
+                <td class="item write_notes">&nbsp;</td>
+              </tr>
+              {% endif %}
+              {% endunless %}
+              {% endfor %}
+
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item" style="border-top: solid 2px black">&nbsp;</td>
+                {% endif %}
+                {% endfor %}
+                <td style="border-top: solid 2px black">&nbsp;</td>
+                <td style="border-top: solid 2px black">&nbsp;</td>
+                <td class="item write_notes" style="border-top: solid 2px black">&nbsp;</td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="report-copy media-copy">
+<table width="100%">
+    <tbody>
+      <tr>
+        <td colspan="3" class="report_title">{{ plan.dates | escape }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table>
+    <tbody>
+      {% for note in plan.notes %}
+      {% if note.category_name == "Focus Points" %}
+      <tr>
+        <td valign="top"><strong>{{ note.category_name | escape }}:</strong></td>
+        <td>{{ note.note }}</td>
+      </tr>
+      {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <br />
+
+  {% assign first_time_id = '' %}
+  {% assign second_time_id = '' %}
+  {% assign first_time_label = '' %}
+  {% assign second_time_label = '' %}
+  {% assign first_time_short = '' %}
+  {% assign second_time_short = '' %}
+  {% for time in plan.plan_times %}
+  {% if forloop.index == 1 %}
+  {% assign first_time_id = time.id %}
+  {% assign first_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign first_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% if forloop.index == 2 %}
+  {% assign second_time_id = time.id %}
+  {% assign second_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign second_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% endfor %}
+
+  {% assign show_both_times = false %}
+  {% if plan.plan_times.size > 1 %}
+  {% for item in plan.items %}
+  {% unless item.item_type == "Header" or item.title contains "Pre-Service Triggers" %}
+  {% assign first_item_time = false %}
+  {% assign second_item_time = false %}
+  {% for item_time in item.times %}
+  {% if item_time.time_id == first_time_id and item_time.excluded? != true %}{% assign first_item_time = true %}{% endif %}
+  {% if item_time.time_id == second_time_id and item_time.excluded? != true %}{% assign second_item_time = true %}{% endif %}
+  {% endfor %}
+  {% if first_item_time != second_item_time %}{% assign show_both_times = true %}{% endif %}
+  {% endunless %}
+  {% endfor %}
+  {% endif %}
+
+  {% assign visible_time_count = 1 %}
+  {% if show_both_times == true %}
+  {% assign visible_time_count = plan.plan_times.size %}
+  {% endif %}
+
+  <table id="layout">
+    <tbody>
+      <tr>
+        <td class="people_sidebar">
+          {% for note in plan.notes %}
+          {% if note.category_name == "Mic Assignments" %}
+          <div class="sidebar_category">Mic Assignments</div>
+          <div class="sidebar_position">{{ note.note }}</div>
+          {% endif %}
+          {% endfor %}
+
+          {% assign base_team = "Speakers" %}
+          <div class="sidebar_category">{{ base_team }}</div>
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name contains base_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% assign position_name = position_source.position %}
+
+          {% capture first_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains first_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains second_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == first_time_id or candidate.category.time.id == first_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+          {% capture second_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains second_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains first_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == second_time_id or candidate.category.time.id == second_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+
+          {% if first_key == second_key or first_key == '' or second_key == '' or second_time_id == '' %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ first_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains first_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ second_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains second_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+
+          {% assign base_team = "Media" %}
+          <div class="sidebar_category">{{ base_team }}</div>
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name contains base_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% assign position_name = position_source.position %}
+
+          {% capture first_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains first_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains second_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == first_time_id or candidate.category.time.id == first_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+          {% capture second_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains second_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains first_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == second_time_id or candidate.category.time.id == second_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+
+          {% if first_key == second_key or first_key == '' or second_key == '' or second_time_id == '' %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ first_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains first_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ second_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains second_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+
+
+          {% assign desired_team = "Worship Singers" %}
+          {% assign category_printed = false %}
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name == desired_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% if category_printed == false %}
+          <div class="sidebar_category">{{ desired_team }}</div>
+          {% assign category_printed = true %}
+          {% endif %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_source.position | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name == desired_team and candidate.position == position_source.position %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">
+              {{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}
+              <div style="font-size: 0.9em">{{ candidate.notes }}</div>
+            </div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+
+          {% assign desired_team = "Band" %}
+          {% assign category_printed = false %}
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name == desired_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% if category_printed == false %}
+          <div class="sidebar_category">{{ desired_team }}</div>
+          {% assign category_printed = true %}
+          {% endif %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_source.position | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name == desired_team and candidate.position == position_source.position %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">
+              {{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}
+              <div style="font-size: 0.9em">{{ candidate.notes }}</div>
+            </div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+        </td>
+
+        <td class="plan_area">
+          <table id="plan">
+            <thead>
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <th class="time">{{ time.starts_at | date: "%m/%d" }}<br />{{ time.starts_at | date: "%l:%M%P" }}</th>
+                {% endif %}
+                {% endfor %}
+                <th></th>
+                <th align="left">Leader</th>
+                <th align="left" class="write_notes">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% assign plan_column_count = visible_time_count | plus: 3 %}
+
+              {% for item in plan.items %}
+              {% unless item.title contains "Pre-Service Triggers" %}
+              {% if item.item_type == "Header" %}
+              <tr class="header-wrapper">
+                <td colspan="{{ plan_column_count }}" class="header">
+                  {{ item.title | escape }}
+                </td>
+              </tr>
+              {% else %}
+              <tr class="{% cycle 'even', 'odd' %} plan_{{ item.item_type | downcase }}">
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item">
+                  {% for item_time in item.times %}
+                  {% if item_time.time_id == time.id and item_time.excluded? != true %}
+                  {{ item_time.actual_time | date: "%l:%M%P" }}
+                  {% endif %}
+                  {% endfor %}
+                </td>
+                {% endif %}
+                {% endfor %}
+
+                <td class="item">
+                  {% if item.item_type == "Song" %}
+                  <span class="title" style="font-weight: bold; font-style:italic;">{{ item.title | escape }}</span>
+                  {% else %}
+                  <span class="title" style="font-weight: bold; ">{{ item.title | escape }}</span>
+                  {% endif %}
+
+                  {% if item.description != blank %}
+                  <div class="item--description">{{ item.description }}</div>
+                  {% endif %}
+                </td>
+
+                <td class="item">
+                  {% for person in item.assignments %}
+                  {{ person.name | escape }}<br />
+                  {% endfor %}
+                </td>
+
+                <td class="item write_notes">&nbsp;</td>
+              </tr>
+              {% endif %}
+              {% endunless %}
+              {% endfor %}
+
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item" style="border-top: solid 2px black">&nbsp;</td>
+                {% endif %}
+                {% endfor %}
+                <td style="border-top: solid 2px black">&nbsp;</td>
+                <td style="border-top: solid 2px black">&nbsp;</td>
+                <td class="item write_notes" style="border-top: solid 2px black">&nbsp;</td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="report-copy media-copy">
+<table width="100%">
+    <tbody>
+      <tr>
+        <td colspan="3" class="report_title">{{ plan.dates | escape }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table>
+    <tbody>
+      {% for note in plan.notes %}
+      {% if note.category_name == "Focus Points" %}
+      <tr>
+        <td valign="top"><strong>{{ note.category_name | escape }}:</strong></td>
+        <td>{{ note.note }}</td>
+      </tr>
+      {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <br />
+
+  {% assign first_time_id = '' %}
+  {% assign second_time_id = '' %}
+  {% assign first_time_label = '' %}
+  {% assign second_time_label = '' %}
+  {% assign first_time_short = '' %}
+  {% assign second_time_short = '' %}
+  {% for time in plan.plan_times %}
+  {% if forloop.index == 1 %}
+  {% assign first_time_id = time.id %}
+  {% assign first_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign first_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% if forloop.index == 2 %}
+  {% assign second_time_id = time.id %}
+  {% assign second_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign second_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% endfor %}
+
+  {% assign show_both_times = false %}
+  {% if plan.plan_times.size > 1 %}
+  {% for item in plan.items %}
+  {% unless item.item_type == "Header" or item.title contains "Pre-Service Triggers" %}
+  {% assign first_item_time = false %}
+  {% assign second_item_time = false %}
+  {% for item_time in item.times %}
+  {% if item_time.time_id == first_time_id and item_time.excluded? != true %}{% assign first_item_time = true %}{% endif %}
+  {% if item_time.time_id == second_time_id and item_time.excluded? != true %}{% assign second_item_time = true %}{% endif %}
+  {% endfor %}
+  {% if first_item_time != second_item_time %}{% assign show_both_times = true %}{% endif %}
+  {% endunless %}
+  {% endfor %}
+  {% endif %}
+
+  {% assign visible_time_count = 1 %}
+  {% if show_both_times == true %}
+  {% assign visible_time_count = plan.plan_times.size %}
+  {% endif %}
+
+  <table id="layout">
+    <tbody>
+      <tr>
+        <td class="people_sidebar">
+          {% for note in plan.notes %}
+          {% if note.category_name == "Mic Assignments" %}
+          <div class="sidebar_category">Mic Assignments</div>
+          <div class="sidebar_position">{{ note.note }}</div>
+          {% endif %}
+          {% endfor %}
+
+          {% assign base_team = "Speakers" %}
+          <div class="sidebar_category">{{ base_team }}</div>
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name contains base_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% assign position_name = position_source.position %}
+
+          {% capture first_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains first_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains second_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == first_time_id or candidate.category.time.id == first_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+          {% capture second_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains second_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains first_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == second_time_id or candidate.category.time.id == second_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+
+          {% if first_key == second_key or first_key == '' or second_key == '' or second_time_id == '' %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ first_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains first_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ second_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains second_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+
+          {% assign base_team = "Media" %}
+          <div class="sidebar_category">{{ base_team }}</div>
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name contains base_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% assign position_name = position_source.position %}
+
+          {% capture first_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains first_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains second_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == first_time_id or candidate.category.time.id == first_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+          {% capture second_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains second_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains first_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == second_time_id or candidate.category.time.id == second_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+
+          {% if first_key == second_key or first_key == '' or second_key == '' or second_time_id == '' %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ first_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains first_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ second_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains second_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+
+
+          {% assign desired_team = "Worship Singers" %}
+          {% assign category_printed = false %}
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name == desired_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% if category_printed == false %}
+          <div class="sidebar_category">{{ desired_team }}</div>
+          {% assign category_printed = true %}
+          {% endif %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_source.position | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name == desired_team and candidate.position == position_source.position %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">
+              {{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}
+              <div style="font-size: 0.9em">{{ candidate.notes }}</div>
+            </div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+
+          {% assign desired_team = "Band" %}
+          {% assign category_printed = false %}
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name == desired_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% if category_printed == false %}
+          <div class="sidebar_category">{{ desired_team }}</div>
+          {% assign category_printed = true %}
+          {% endif %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_source.position | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name == desired_team and candidate.position == position_source.position %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">
+              {{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}
+              <div style="font-size: 0.9em">{{ candidate.notes }}</div>
+            </div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+        </td>
+
+        <td class="plan_area">
+          <table id="plan">
+            <thead>
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <th class="time">{{ time.starts_at | date: "%m/%d" }}<br />{{ time.starts_at | date: "%l:%M%P" }}</th>
+                {% endif %}
+                {% endfor %}
+                <th></th>
+                <th align="left">Leader</th>
+                <th align="left" class="write_notes">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% assign plan_column_count = visible_time_count | plus: 3 %}
+
+              {% for item in plan.items %}
+              {% unless item.title contains "Pre-Service Triggers" %}
+              {% if item.item_type == "Header" %}
+              <tr class="header-wrapper">
+                <td colspan="{{ plan_column_count }}" class="header">
+                  {{ item.title | escape }}
+                </td>
+              </tr>
+              {% else %}
+              <tr class="{% cycle 'even', 'odd' %} plan_{{ item.item_type | downcase }}">
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item">
+                  {% for item_time in item.times %}
+                  {% if item_time.time_id == time.id and item_time.excluded? != true %}
+                  {{ item_time.actual_time | date: "%l:%M%P" }}
+                  {% endif %}
+                  {% endfor %}
+                </td>
+                {% endif %}
+                {% endfor %}
+
+                <td class="item">
+                  {% if item.item_type == "Song" %}
+                  <span class="title" style="font-weight: bold; font-style:italic;">{{ item.title | escape }}</span>
+                  {% else %}
+                  <span class="title" style="font-weight: bold; ">{{ item.title | escape }}</span>
+                  {% endif %}
+
+                  {% if item.description != blank %}
+                  <div class="item--description">{{ item.description }}</div>
+                  {% endif %}
+                </td>
+
+                <td class="item">
+                  {% for person in item.assignments %}
+                  {{ person.name | escape }}<br />
+                  {% endfor %}
+                </td>
+
+                <td class="item write_notes">&nbsp;</td>
+              </tr>
+              {% endif %}
+              {% endunless %}
+              {% endfor %}
+
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item" style="border-top: solid 2px black">&nbsp;</td>
+                {% endif %}
+                {% endfor %}
+                <td style="border-top: solid 2px black">&nbsp;</td>
+                <td style="border-top: solid 2px black">&nbsp;</td>
+                <td class="item write_notes" style="border-top: solid 2px black">&nbsp;</td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="report-copy media-copy">
+<table width="100%">
+    <tbody>
+      <tr>
+        <td colspan="3" class="report_title">{{ plan.dates | escape }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table>
+    <tbody>
+      {% for note in plan.notes %}
+      {% if note.category_name == "Focus Points" %}
+      <tr>
+        <td valign="top"><strong>{{ note.category_name | escape }}:</strong></td>
+        <td>{{ note.note }}</td>
+      </tr>
+      {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <br />
+
+  {% assign first_time_id = '' %}
+  {% assign second_time_id = '' %}
+  {% assign first_time_label = '' %}
+  {% assign second_time_label = '' %}
+  {% assign first_time_short = '' %}
+  {% assign second_time_short = '' %}
+  {% for time in plan.plan_times %}
+  {% if forloop.index == 1 %}
+  {% assign first_time_id = time.id %}
+  {% assign first_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign first_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% if forloop.index == 2 %}
+  {% assign second_time_id = time.id %}
+  {% assign second_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign second_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% endfor %}
+
+  {% assign show_both_times = false %}
+  {% if plan.plan_times.size > 1 %}
+  {% for item in plan.items %}
+  {% unless item.item_type == "Header" or item.title contains "Pre-Service Triggers" %}
+  {% assign first_item_time = false %}
+  {% assign second_item_time = false %}
+  {% for item_time in item.times %}
+  {% if item_time.time_id == first_time_id and item_time.excluded? != true %}{% assign first_item_time = true %}{% endif %}
+  {% if item_time.time_id == second_time_id and item_time.excluded? != true %}{% assign second_item_time = true %}{% endif %}
+  {% endfor %}
+  {% if first_item_time != second_item_time %}{% assign show_both_times = true %}{% endif %}
+  {% endunless %}
+  {% endfor %}
+  {% endif %}
+
+  {% assign visible_time_count = 1 %}
+  {% if show_both_times == true %}
+  {% assign visible_time_count = plan.plan_times.size %}
+  {% endif %}
+
+  <table id="layout">
+    <tbody>
+      <tr>
+        <td class="people_sidebar">
+          {% for note in plan.notes %}
+          {% if note.category_name == "Mic Assignments" %}
+          <div class="sidebar_category">Mic Assignments</div>
+          <div class="sidebar_position">{{ note.note }}</div>
+          {% endif %}
+          {% endfor %}
+
+          {% assign base_team = "Speakers" %}
+          <div class="sidebar_category">{{ base_team }}</div>
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name contains base_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% assign position_name = position_source.position %}
+
+          {% capture first_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains first_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains second_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == first_time_id or candidate.category.time.id == first_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+          {% capture second_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains second_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains first_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == second_time_id or candidate.category.time.id == second_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+
+          {% if first_key == second_key or first_key == '' or second_key == '' or second_time_id == '' %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ first_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains first_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ second_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains second_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+
+          {% assign base_team = "Media" %}
+          <div class="sidebar_category">{{ base_team }}</div>
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name contains base_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% assign position_name = position_source.position %}
+
+          {% capture first_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains first_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains second_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == first_time_id or candidate.category.time.id == first_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+          {% capture second_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains second_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains first_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == second_time_id or candidate.category.time.id == second_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+
+          {% if first_key == second_key or first_key == '' or second_key == '' or second_time_id == '' %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ first_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains first_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ second_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains second_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+
+
+          {% assign desired_team = "Worship Singers" %}
+          {% assign category_printed = false %}
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name == desired_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% if category_printed == false %}
+          <div class="sidebar_category">{{ desired_team }}</div>
+          {% assign category_printed = true %}
+          {% endif %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_source.position | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name == desired_team and candidate.position == position_source.position %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">
+              {{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}
+              <div style="font-size: 0.9em">{{ candidate.notes }}</div>
+            </div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+
+          {% assign desired_team = "Band" %}
+          {% assign category_printed = false %}
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name == desired_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% if category_printed == false %}
+          <div class="sidebar_category">{{ desired_team }}</div>
+          {% assign category_printed = true %}
+          {% endif %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_source.position | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name == desired_team and candidate.position == position_source.position %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">
+              {{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}
+              <div style="font-size: 0.9em">{{ candidate.notes }}</div>
+            </div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+        </td>
+
+        <td class="plan_area">
+          <table id="plan">
+            <thead>
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <th class="time">{{ time.starts_at | date: "%m/%d" }}<br />{{ time.starts_at | date: "%l:%M%P" }}</th>
+                {% endif %}
+                {% endfor %}
+                <th></th>
+                <th align="left">Leader</th>
+                <th align="left" class="write_notes">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% assign plan_column_count = visible_time_count | plus: 3 %}
+
+              {% for item in plan.items %}
+              {% unless item.title contains "Pre-Service Triggers" %}
+              {% if item.item_type == "Header" %}
+              <tr class="header-wrapper">
+                <td colspan="{{ plan_column_count }}" class="header">
+                  {{ item.title | escape }}
+                </td>
+              </tr>
+              {% else %}
+              <tr class="{% cycle 'even', 'odd' %} plan_{{ item.item_type | downcase }}">
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item">
+                  {% for item_time in item.times %}
+                  {% if item_time.time_id == time.id and item_time.excluded? != true %}
+                  {{ item_time.actual_time | date: "%l:%M%P" }}
+                  {% endif %}
+                  {% endfor %}
+                </td>
+                {% endif %}
+                {% endfor %}
+
+                <td class="item">
+                  {% if item.item_type == "Song" %}
+                  <span class="title" style="font-weight: bold; font-style:italic;">{{ item.title | escape }}</span>
+                  {% else %}
+                  <span class="title" style="font-weight: bold; ">{{ item.title | escape }}</span>
+                  {% endif %}
+
+                  {% if item.description != blank %}
+                  <div class="item--description">{{ item.description }}</div>
+                  {% endif %}
+                </td>
+
+                <td class="item">
+                  {% for person in item.assignments %}
+                  {{ person.name | escape }}<br />
+                  {% endfor %}
+                </td>
+
+                <td class="item write_notes">&nbsp;</td>
+              </tr>
+              {% endif %}
+              {% endunless %}
+              {% endfor %}
+
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item" style="border-top: solid 2px black">&nbsp;</td>
+                {% endif %}
+                {% endfor %}
+                <td style="border-top: solid 2px black">&nbsp;</td>
+                <td style="border-top: solid 2px black">&nbsp;</td>
+                <td class="item write_notes" style="border-top: solid 2px black">&nbsp;</td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="report-copy blank-speakers-copy">&nbsp;</section>
+<section class="report-copy speakers-copy">
+<table width="100%">
+    <tbody>
+      <tr>
+        <td colspan="3" class="report_title">{{ plan.dates | escape }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br />
+
+  {% assign first_time_id = '' %}
+  {% assign second_time_id = '' %}
+  {% assign first_time_label = '' %}
+  {% assign second_time_label = '' %}
+  {% assign first_time_short = '' %}
+  {% assign second_time_short = '' %}
+  {% for time in plan.plan_times %}
+  {% if forloop.index == 1 %}
+  {% assign first_time_id = time.id %}
+  {% assign first_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign first_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% if forloop.index == 2 %}
+  {% assign second_time_id = time.id %}
+  {% assign second_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign second_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% endfor %}
+
+  {% assign show_both_times = false %}
+  {% if plan.plan_times.size > 1 %}
+  {% for item in plan.items %}
+  {% unless item.item_type == "Header" or item.title contains "Pre-Service Triggers" %}
+  {% assign first_item_time = false %}
+  {% assign second_item_time = false %}
+  {% for item_time in item.times %}
+  {% if item_time.time_id == first_time_id and item_time.excluded? != true %}{% assign first_item_time = true %}{% endif %}
+  {% if item_time.time_id == second_time_id and item_time.excluded? != true %}{% assign second_item_time = true %}{% endif %}
+  {% endfor %}
+  {% if first_item_time != second_item_time %}{% assign show_both_times = true %}{% endif %}
+  {% endunless %}
+  {% endfor %}
+  {% endif %}
+
+  {% assign visible_time_count = 1 %}
+  {% if show_both_times == true %}
+  {% assign visible_time_count = plan.plan_times.size %}
+  {% endif %}
+
+  <table id="layout">
+    <tbody>
+      <tr>
+        <td class="people_sidebar">
+          {% for note in plan.notes %}
+          {% if note.category_name == "Mic Assignments" %}
+          <div class="sidebar_category">Mic Assignments</div>
+          <div class="sidebar_position">{{ note.note }}</div>
+          {% endif %}
+          {% endfor %}
+
+          {% assign base_team = "Speakers" %}
+          <div class="sidebar_category">{{ base_team }}</div>
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name contains base_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% assign position_name = position_source.position %}
+
+          {% capture first_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains first_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains second_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == first_time_id or candidate.category.time.id == first_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+          {% capture second_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains second_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains first_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == second_time_id or candidate.category.time.id == second_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+
+          {% if first_key == second_key or first_key == '' or second_key == '' or second_time_id == '' %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ first_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains first_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ second_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains second_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+        </td>
+
+        <td class="plan_area">
+          <table id="plan">
+            <thead>
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <th class="time">{{ time.starts_at | date: "%m/%d" }}<br />{{ time.starts_at | date: "%l:%M%P" }}</th>
+                {% endif %}
+                {% endfor %}
+                <th></th>
+                <th align="left">Leader</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% assign plan_column_count = visible_time_count | plus: 2 %}
+
+              {% for item in plan.items %}
+              {% unless item.title contains "Pre-Service Triggers" %}
+              {% if item.item_type == "Header" %}
+              <tr class="header-wrapper">
+                <td colspan="{{ plan_column_count }}" class="header">
+                  {{ item.title | escape }}
+                </td>
+              </tr>
+              {% else %}
+              <tr class="{% cycle 'even', 'odd' %} plan_{{ item.item_type | downcase }}">
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item">
+                  {% for item_time in item.times %}
+                  {% if item_time.time_id == time.id and item_time.excluded? != true %}
+                  {{ item_time.actual_time | date: "%l:%M%P" }}
+                  {% endif %}
+                  {% endfor %}
+                </td>
+                {% endif %}
+                {% endfor %}
+
+                <td class="item">
+                  {% if item.item_type == "Song" %}
+                  <span class="title" style="font-weight: bold; font-style:italic;">{{ item.title | escape }}</span>
+                  {% else %}
+                  <span class="title" style="font-weight: bold; ">{{ item.title | escape }}</span>
+                  {% endif %}
+
+                  {% if item.description != blank %}
+                  <div class="item--description">{{ item.description }}</div>
+                  {% endif %}
+                </td>
+
+                <td class="item">
+                  {% for person in item.assignments %}
+                  {{ person.name | escape }}<br />
+                  {% endfor %}
+                </td>
+              </tr>
+              {% endif %}
+              {% endunless %}
+              {% endfor %}
+
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item" style="border-top: solid 2px black">&nbsp;</td>
+                {% endif %}
+                {% endfor %}
+                <td style="border-top: solid 2px black">&nbsp;</td>
+                <td style="border-top: solid 2px black">&nbsp;</td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="report-copy blank-speakers-copy">&nbsp;</section>
+<section class="report-copy speakers-copy">
+<table width="100%">
+    <tbody>
+      <tr>
+        <td colspan="3" class="report_title">{{ plan.dates | escape }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br />
+
+  {% assign first_time_id = '' %}
+  {% assign second_time_id = '' %}
+  {% assign first_time_label = '' %}
+  {% assign second_time_label = '' %}
+  {% assign first_time_short = '' %}
+  {% assign second_time_short = '' %}
+  {% for time in plan.plan_times %}
+  {% if forloop.index == 1 %}
+  {% assign first_time_id = time.id %}
+  {% assign first_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign first_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% if forloop.index == 2 %}
+  {% assign second_time_id = time.id %}
+  {% assign second_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign second_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% endfor %}
+
+  {% assign show_both_times = false %}
+  {% if plan.plan_times.size > 1 %}
+  {% for item in plan.items %}
+  {% unless item.item_type == "Header" or item.title contains "Pre-Service Triggers" %}
+  {% assign first_item_time = false %}
+  {% assign second_item_time = false %}
+  {% for item_time in item.times %}
+  {% if item_time.time_id == first_time_id and item_time.excluded? != true %}{% assign first_item_time = true %}{% endif %}
+  {% if item_time.time_id == second_time_id and item_time.excluded? != true %}{% assign second_item_time = true %}{% endif %}
+  {% endfor %}
+  {% if first_item_time != second_item_time %}{% assign show_both_times = true %}{% endif %}
+  {% endunless %}
+  {% endfor %}
+  {% endif %}
+
+  {% assign visible_time_count = 1 %}
+  {% if show_both_times == true %}
+  {% assign visible_time_count = plan.plan_times.size %}
+  {% endif %}
+
+  <table id="layout">
+    <tbody>
+      <tr>
+        <td class="people_sidebar">
+          {% for note in plan.notes %}
+          {% if note.category_name == "Mic Assignments" %}
+          <div class="sidebar_category">Mic Assignments</div>
+          <div class="sidebar_position">{{ note.note }}</div>
+          {% endif %}
+          {% endfor %}
+
+          {% assign base_team = "Speakers" %}
+          <div class="sidebar_category">{{ base_team }}</div>
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name contains base_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% assign position_name = position_source.position %}
+
+          {% capture first_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains first_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains second_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == first_time_id or candidate.category.time.id == first_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+          {% capture second_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains second_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains first_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == second_time_id or candidate.category.time.id == second_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+
+          {% if first_key == second_key or first_key == '' or second_key == '' or second_time_id == '' %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ first_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains first_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ second_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains second_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+        </td>
+
+        <td class="plan_area">
+          <table id="plan">
+            <thead>
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <th class="time">{{ time.starts_at | date: "%m/%d" }}<br />{{ time.starts_at | date: "%l:%M%P" }}</th>
+                {% endif %}
+                {% endfor %}
+                <th></th>
+                <th align="left">Leader</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% assign plan_column_count = visible_time_count | plus: 2 %}
+
+              {% for item in plan.items %}
+              {% unless item.title contains "Pre-Service Triggers" %}
+              {% if item.item_type == "Header" %}
+              <tr class="header-wrapper">
+                <td colspan="{{ plan_column_count }}" class="header">
+                  {{ item.title | escape }}
+                </td>
+              </tr>
+              {% else %}
+              <tr class="{% cycle 'even', 'odd' %} plan_{{ item.item_type | downcase }}">
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item">
+                  {% for item_time in item.times %}
+                  {% if item_time.time_id == time.id and item_time.excluded? != true %}
+                  {{ item_time.actual_time | date: "%l:%M%P" }}
+                  {% endif %}
+                  {% endfor %}
+                </td>
+                {% endif %}
+                {% endfor %}
+
+                <td class="item">
+                  {% if item.item_type == "Song" %}
+                  <span class="title" style="font-weight: bold; font-style:italic;">{{ item.title | escape }}</span>
+                  {% else %}
+                  <span class="title" style="font-weight: bold; ">{{ item.title | escape }}</span>
+                  {% endif %}
+
+                  {% if item.description != blank %}
+                  <div class="item--description">{{ item.description }}</div>
+                  {% endif %}
+                </td>
+
+                <td class="item">
+                  {% for person in item.assignments %}
+                  {{ person.name | escape }}<br />
+                  {% endfor %}
+                </td>
+              </tr>
+              {% endif %}
+              {% endunless %}
+              {% endfor %}
+
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item" style="border-top: solid 2px black">&nbsp;</td>
+                {% endif %}
+                {% endfor %}
+                <td style="border-top: solid 2px black">&nbsp;</td>
+                <td style="border-top: solid 2px black">&nbsp;</td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="report-copy blank-speakers-copy">&nbsp;</section>
+<section class="report-copy speakers-copy">
+<table width="100%">
+    <tbody>
+      <tr>
+        <td colspan="3" class="report_title">{{ plan.dates | escape }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br />
+
+  {% assign first_time_id = '' %}
+  {% assign second_time_id = '' %}
+  {% assign first_time_label = '' %}
+  {% assign second_time_label = '' %}
+  {% assign first_time_short = '' %}
+  {% assign second_time_short = '' %}
+  {% for time in plan.plan_times %}
+  {% if forloop.index == 1 %}
+  {% assign first_time_id = time.id %}
+  {% assign first_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign first_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% if forloop.index == 2 %}
+  {% assign second_time_id = time.id %}
+  {% assign second_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign second_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% endfor %}
+
+  {% assign show_both_times = false %}
+  {% if plan.plan_times.size > 1 %}
+  {% for item in plan.items %}
+  {% unless item.item_type == "Header" or item.title contains "Pre-Service Triggers" %}
+  {% assign first_item_time = false %}
+  {% assign second_item_time = false %}
+  {% for item_time in item.times %}
+  {% if item_time.time_id == first_time_id and item_time.excluded? != true %}{% assign first_item_time = true %}{% endif %}
+  {% if item_time.time_id == second_time_id and item_time.excluded? != true %}{% assign second_item_time = true %}{% endif %}
+  {% endfor %}
+  {% if first_item_time != second_item_time %}{% assign show_both_times = true %}{% endif %}
+  {% endunless %}
+  {% endfor %}
+  {% endif %}
+
+  {% assign visible_time_count = 1 %}
+  {% if show_both_times == true %}
+  {% assign visible_time_count = plan.plan_times.size %}
+  {% endif %}
+
+  <table id="layout">
+    <tbody>
+      <tr>
+        <td class="people_sidebar">
+          {% for note in plan.notes %}
+          {% if note.category_name == "Mic Assignments" %}
+          <div class="sidebar_category">Mic Assignments</div>
+          <div class="sidebar_position">{{ note.note }}</div>
+          {% endif %}
+          {% endfor %}
+
+          {% assign base_team = "Speakers" %}
+          <div class="sidebar_category">{{ base_team }}</div>
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name contains base_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% assign position_name = position_source.position %}
+
+          {% capture first_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains first_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains second_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == first_time_id or candidate.category.time.id == first_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+          {% capture second_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains second_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains first_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == second_time_id or candidate.category.time.id == second_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+
+          {% if first_key == second_key or first_key == '' or second_key == '' or second_time_id == '' %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ first_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains first_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ second_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains second_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+        </td>
+
+        <td class="plan_area">
+          <table id="plan">
+            <thead>
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <th class="time">{{ time.starts_at | date: "%m/%d" }}<br />{{ time.starts_at | date: "%l:%M%P" }}</th>
+                {% endif %}
+                {% endfor %}
+                <th></th>
+                <th align="left">Leader</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% assign plan_column_count = visible_time_count | plus: 2 %}
+
+              {% for item in plan.items %}
+              {% unless item.title contains "Pre-Service Triggers" %}
+              {% if item.item_type == "Header" %}
+              <tr class="header-wrapper">
+                <td colspan="{{ plan_column_count }}" class="header">
+                  {{ item.title | escape }}
+                </td>
+              </tr>
+              {% else %}
+              <tr class="{% cycle 'even', 'odd' %} plan_{{ item.item_type | downcase }}">
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item">
+                  {% for item_time in item.times %}
+                  {% if item_time.time_id == time.id and item_time.excluded? != true %}
+                  {{ item_time.actual_time | date: "%l:%M%P" }}
+                  {% endif %}
+                  {% endfor %}
+                </td>
+                {% endif %}
+                {% endfor %}
+
+                <td class="item">
+                  {% if item.item_type == "Song" %}
+                  <span class="title" style="font-weight: bold; font-style:italic;">{{ item.title | escape }}</span>
+                  {% else %}
+                  <span class="title" style="font-weight: bold; ">{{ item.title | escape }}</span>
+                  {% endif %}
+
+                  {% if item.description != blank %}
+                  <div class="item--description">{{ item.description }}</div>
+                  {% endif %}
+                </td>
+
+                <td class="item">
+                  {% for person in item.assignments %}
+                  {{ person.name | escape }}<br />
+                  {% endfor %}
+                </td>
+              </tr>
+              {% endif %}
+              {% endunless %}
+              {% endfor %}
+
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item" style="border-top: solid 2px black">&nbsp;</td>
+                {% endif %}
+                {% endfor %}
+                <td style="border-top: solid 2px black">&nbsp;</td>
+                <td style="border-top: solid 2px black">&nbsp;</td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="report-copy blank-speakers-copy">&nbsp;</section>
+<section class="report-copy speakers-copy">
+<table width="100%">
+    <tbody>
+      <tr>
+        <td colspan="3" class="report_title">{{ plan.dates | escape }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br />
+
+  {% assign first_time_id = '' %}
+  {% assign second_time_id = '' %}
+  {% assign first_time_label = '' %}
+  {% assign second_time_label = '' %}
+  {% assign first_time_short = '' %}
+  {% assign second_time_short = '' %}
+  {% for time in plan.plan_times %}
+  {% if forloop.index == 1 %}
+  {% assign first_time_id = time.id %}
+  {% assign first_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign first_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% if forloop.index == 2 %}
+  {% assign second_time_id = time.id %}
+  {% assign second_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign second_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% endfor %}
+
+  {% assign show_both_times = false %}
+  {% if plan.plan_times.size > 1 %}
+  {% for item in plan.items %}
+  {% unless item.item_type == "Header" or item.title contains "Pre-Service Triggers" %}
+  {% assign first_item_time = false %}
+  {% assign second_item_time = false %}
+  {% for item_time in item.times %}
+  {% if item_time.time_id == first_time_id and item_time.excluded? != true %}{% assign first_item_time = true %}{% endif %}
+  {% if item_time.time_id == second_time_id and item_time.excluded? != true %}{% assign second_item_time = true %}{% endif %}
+  {% endfor %}
+  {% if first_item_time != second_item_time %}{% assign show_both_times = true %}{% endif %}
+  {% endunless %}
+  {% endfor %}
+  {% endif %}
+
+  {% assign visible_time_count = 1 %}
+  {% if show_both_times == true %}
+  {% assign visible_time_count = plan.plan_times.size %}
+  {% endif %}
+
+  <table id="layout">
+    <tbody>
+      <tr>
+        <td class="people_sidebar">
+          {% for note in plan.notes %}
+          {% if note.category_name == "Mic Assignments" %}
+          <div class="sidebar_category">Mic Assignments</div>
+          <div class="sidebar_position">{{ note.note }}</div>
+          {% endif %}
+          {% endfor %}
+
+          {% assign base_team = "Speakers" %}
+          <div class="sidebar_category">{{ base_team }}</div>
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name contains base_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% assign position_name = position_source.position %}
+
+          {% capture first_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains first_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains second_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == first_time_id or candidate.category.time.id == first_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+          {% capture second_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains second_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains first_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == second_time_id or candidate.category.time.id == second_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+
+          {% if first_key == second_key or first_key == '' or second_key == '' or second_time_id == '' %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ first_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains first_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ second_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains second_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+        </td>
+
+        <td class="plan_area">
+          <table id="plan">
+            <thead>
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <th class="time">{{ time.starts_at | date: "%m/%d" }}<br />{{ time.starts_at | date: "%l:%M%P" }}</th>
+                {% endif %}
+                {% endfor %}
+                <th></th>
+                <th align="left">Leader</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% assign plan_column_count = visible_time_count | plus: 2 %}
+
+              {% for item in plan.items %}
+              {% unless item.title contains "Pre-Service Triggers" %}
+              {% if item.item_type == "Header" %}
+              <tr class="header-wrapper">
+                <td colspan="{{ plan_column_count }}" class="header">
+                  {{ item.title | escape }}
+                </td>
+              </tr>
+              {% else %}
+              <tr class="{% cycle 'even', 'odd' %} plan_{{ item.item_type | downcase }}">
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item">
+                  {% for item_time in item.times %}
+                  {% if item_time.time_id == time.id and item_time.excluded? != true %}
+                  {{ item_time.actual_time | date: "%l:%M%P" }}
+                  {% endif %}
+                  {% endfor %}
+                </td>
+                {% endif %}
+                {% endfor %}
+
+                <td class="item">
+                  {% if item.item_type == "Song" %}
+                  <span class="title" style="font-weight: bold; font-style:italic;">{{ item.title | escape }}</span>
+                  {% else %}
+                  <span class="title" style="font-weight: bold; ">{{ item.title | escape }}</span>
+                  {% endif %}
+
+                  {% if item.description != blank %}
+                  <div class="item--description">{{ item.description }}</div>
+                  {% endif %}
+                </td>
+
+                <td class="item">
+                  {% for person in item.assignments %}
+                  {{ person.name | escape }}<br />
+                  {% endfor %}
+                </td>
+              </tr>
+              {% endif %}
+              {% endunless %}
+              {% endfor %}
+
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item" style="border-top: solid 2px black">&nbsp;</td>
+                {% endif %}
+                {% endfor %}
+                <td style="border-top: solid 2px black">&nbsp;</td>
+                <td style="border-top: solid 2px black">&nbsp;</td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="report-copy blank-speakers-copy">&nbsp;</section>
+<section class="report-copy speakers-copy">
+<table width="100%">
+    <tbody>
+      <tr>
+        <td colspan="3" class="report_title">{{ plan.dates | escape }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br />
+
+  {% assign first_time_id = '' %}
+  {% assign second_time_id = '' %}
+  {% assign first_time_label = '' %}
+  {% assign second_time_label = '' %}
+  {% assign first_time_short = '' %}
+  {% assign second_time_short = '' %}
+  {% for time in plan.plan_times %}
+  {% if forloop.index == 1 %}
+  {% assign first_time_id = time.id %}
+  {% assign first_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign first_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% if forloop.index == 2 %}
+  {% assign second_time_id = time.id %}
+  {% assign second_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign second_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% endfor %}
+
+  {% assign show_both_times = false %}
+  {% if plan.plan_times.size > 1 %}
+  {% for item in plan.items %}
+  {% unless item.item_type == "Header" or item.title contains "Pre-Service Triggers" %}
+  {% assign first_item_time = false %}
+  {% assign second_item_time = false %}
+  {% for item_time in item.times %}
+  {% if item_time.time_id == first_time_id and item_time.excluded? != true %}{% assign first_item_time = true %}{% endif %}
+  {% if item_time.time_id == second_time_id and item_time.excluded? != true %}{% assign second_item_time = true %}{% endif %}
+  {% endfor %}
+  {% if first_item_time != second_item_time %}{% assign show_both_times = true %}{% endif %}
+  {% endunless %}
+  {% endfor %}
+  {% endif %}
+
+  {% assign visible_time_count = 1 %}
+  {% if show_both_times == true %}
+  {% assign visible_time_count = plan.plan_times.size %}
+  {% endif %}
+
+  <table id="layout">
+    <tbody>
+      <tr>
+        <td class="people_sidebar">
+          {% for note in plan.notes %}
+          {% if note.category_name == "Mic Assignments" %}
+          <div class="sidebar_category">Mic Assignments</div>
+          <div class="sidebar_position">{{ note.note }}</div>
+          {% endif %}
+          {% endfor %}
+
+          {% assign base_team = "Speakers" %}
+          <div class="sidebar_category">{{ base_team }}</div>
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name contains base_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% assign position_name = position_source.position %}
+
+          {% capture first_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains first_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains second_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == first_time_id or candidate.category.time.id == first_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+          {% capture second_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains second_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains first_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == second_time_id or candidate.category.time.id == second_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+
+          {% if first_key == second_key or first_key == '' or second_key == '' or second_time_id == '' %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ first_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains first_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ second_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains second_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+        </td>
+
+        <td class="plan_area">
+          <table id="plan">
+            <thead>
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <th class="time">{{ time.starts_at | date: "%m/%d" }}<br />{{ time.starts_at | date: "%l:%M%P" }}</th>
+                {% endif %}
+                {% endfor %}
+                <th></th>
+                <th align="left">Leader</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% assign plan_column_count = visible_time_count | plus: 2 %}
+
+              {% for item in plan.items %}
+              {% unless item.title contains "Pre-Service Triggers" %}
+              {% if item.item_type == "Header" %}
+              <tr class="header-wrapper">
+                <td colspan="{{ plan_column_count }}" class="header">
+                  {{ item.title | escape }}
+                </td>
+              </tr>
+              {% else %}
+              <tr class="{% cycle 'even', 'odd' %} plan_{{ item.item_type | downcase }}">
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item">
+                  {% for item_time in item.times %}
+                  {% if item_time.time_id == time.id and item_time.excluded? != true %}
+                  {{ item_time.actual_time | date: "%l:%M%P" }}
+                  {% endif %}
+                  {% endfor %}
+                </td>
+                {% endif %}
+                {% endfor %}
+
+                <td class="item">
+                  {% if item.item_type == "Song" %}
+                  <span class="title" style="font-weight: bold; font-style:italic;">{{ item.title | escape }}</span>
+                  {% else %}
+                  <span class="title" style="font-weight: bold; ">{{ item.title | escape }}</span>
+                  {% endif %}
+
+                  {% if item.description != blank %}
+                  <div class="item--description">{{ item.description }}</div>
+                  {% endif %}
+                </td>
+
+                <td class="item">
+                  {% for person in item.assignments %}
+                  {{ person.name | escape }}<br />
+                  {% endfor %}
+                </td>
+              </tr>
+              {% endif %}
+              {% endunless %}
+              {% endfor %}
+
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item" style="border-top: solid 2px black">&nbsp;</td>
+                {% endif %}
+                {% endfor %}
+                <td style="border-top: solid 2px black">&nbsp;</td>
+                <td style="border-top: solid 2px black">&nbsp;</td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="report-copy blank-speakers-copy">&nbsp;</section>
+<section class="report-copy speakers-copy">
+<table width="100%">
+    <tbody>
+      <tr>
+        <td colspan="3" class="report_title">{{ plan.dates | escape }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br />
+
+  {% assign first_time_id = '' %}
+  {% assign second_time_id = '' %}
+  {% assign first_time_label = '' %}
+  {% assign second_time_label = '' %}
+  {% assign first_time_short = '' %}
+  {% assign second_time_short = '' %}
+  {% for time in plan.plan_times %}
+  {% if forloop.index == 1 %}
+  {% assign first_time_id = time.id %}
+  {% assign first_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign first_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% if forloop.index == 2 %}
+  {% assign second_time_id = time.id %}
+  {% assign second_time_label = time.starts_at | date: "%l:%M%P" %}
+  {% assign second_time_short = time.starts_at | date: "%-l:%M" %}
+  {% endif %}
+  {% endfor %}
+
+  {% assign show_both_times = false %}
+  {% if plan.plan_times.size > 1 %}
+  {% for item in plan.items %}
+  {% unless item.item_type == "Header" or item.title contains "Pre-Service Triggers" %}
+  {% assign first_item_time = false %}
+  {% assign second_item_time = false %}
+  {% for item_time in item.times %}
+  {% if item_time.time_id == first_time_id and item_time.excluded? != true %}{% assign first_item_time = true %}{% endif %}
+  {% if item_time.time_id == second_time_id and item_time.excluded? != true %}{% assign second_item_time = true %}{% endif %}
+  {% endfor %}
+  {% if first_item_time != second_item_time %}{% assign show_both_times = true %}{% endif %}
+  {% endunless %}
+  {% endfor %}
+  {% endif %}
+
+  {% assign visible_time_count = 1 %}
+  {% if show_both_times == true %}
+  {% assign visible_time_count = plan.plan_times.size %}
+  {% endif %}
+
+  <table id="layout">
+    <tbody>
+      <tr>
+        <td class="people_sidebar">
+          {% for note in plan.notes %}
+          {% if note.category_name == "Mic Assignments" %}
+          <div class="sidebar_category">Mic Assignments</div>
+          <div class="sidebar_position">{{ note.note }}</div>
+          {% endif %}
+          {% endfor %}
+
+          {% assign base_team = "Speakers" %}
+          <div class="sidebar_category">{{ base_team }}</div>
+          {% assign positions_seen = '|' %}
+          {% for position_source in plan.plan_people_not_declined %}
+          {% assign source_category_name = position_source.category.name | default: position_source.team.name %}
+          {% if source_category_name contains base_team %}
+          {% capture position_token %}|{{ position_source.position }}|{% endcapture %}
+          {% unless positions_seen contains position_token %}
+          {% assign position_name = position_source.position %}
+
+          {% capture first_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains first_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains second_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == first_time_id or candidate.category.time.id == first_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+          {% capture second_key %}{% assign names_seen = '|' %}{% for candidate in plan.plan_people_not_declined %}{% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}{% if candidate_category_name contains base_team and candidate.position == position_name %}{% assign matches_time = false %}{% assign category_has_time = false %}{% if candidate_category_name contains second_time_short %}{% assign matches_time = true %}{% assign category_has_time = true %}{% endif %}{% if candidate_category_name contains first_time_short %}{% assign category_has_time = true %}{% endif %}{% if category_has_time == false %}{% if candidate.team.time.id == second_time_id or candidate.category.time.id == second_time_id %}{% assign matches_time = true %}{% endif %}{% if candidate.team.time.id == blank and candidate.category.time.id == blank %}{% assign matches_time = true %}{% endif %}{% endif %}{% if matches_time %}{% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}{% unless names_seen contains name_token %}{{ name_token }}{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+
+          {% if first_key == second_key or first_key == '' or second_key == '' or second_time_id == '' %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}
+            <div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>
+            {% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}
+            {% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ first_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains first_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          <div class="sidebar_position">
+            <div class="sidebar_position_name">{{ position_name | escape }} {{ second_time_label }}</div>
+            {% assign names_seen = '|' %}
+            {% for candidate in plan.plan_people_not_declined %}
+            {% assign candidate_category_name = candidate.category.name | default: candidate.team.name %}
+            {% if candidate_category_name contains base_team and candidate.position == position_name and candidate_category_name contains second_time_short %}
+            {% capture name_token %}|{{ candidate.person.name }}|{% endcapture %}
+            {% unless names_seen contains name_token %}<div class="plan_person">{{ candidate.person.name | escape }}{% if candidate.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}<div style="font-size: 0.9em">{{ candidate.notes }}</div></div>{% capture names_seen %}{{ names_seen }}{{ candidate.person.name }}|{% endcapture %}{% endunless %}
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% capture positions_seen %}{{ positions_seen }}{{ position_source.position }}|{% endcapture %}
+          {% endunless %}
+          {% endif %}
+          {% endfor %}
+        </td>
+
+        <td class="plan_area">
+          <table id="plan">
+            <thead>
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <th class="time">{{ time.starts_at | date: "%m/%d" }}<br />{{ time.starts_at | date: "%l:%M%P" }}</th>
+                {% endif %}
+                {% endfor %}
+                <th></th>
+                <th align="left">Leader</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% assign plan_column_count = visible_time_count | plus: 2 %}
+
+              {% for item in plan.items %}
+              {% unless item.title contains "Pre-Service Triggers" %}
+              {% if item.item_type == "Header" %}
+              <tr class="header-wrapper">
+                <td colspan="{{ plan_column_count }}" class="header">
+                  {{ item.title | escape }}
+                </td>
+              </tr>
+              {% else %}
+              <tr class="{% cycle 'even', 'odd' %} plan_{{ item.item_type | downcase }}">
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item">
+                  {% for item_time in item.times %}
+                  {% if item_time.time_id == time.id and item_time.excluded? != true %}
+                  {{ item_time.actual_time | date: "%l:%M%P" }}
+                  {% endif %}
+                  {% endfor %}
+                </td>
+                {% endif %}
+                {% endfor %}
+
+                <td class="item">
+                  {% if item.item_type == "Song" %}
+                  <span class="title" style="font-weight: bold; font-style:italic;">{{ item.title | escape }}</span>
+                  {% else %}
+                  <span class="title" style="font-weight: bold; ">{{ item.title | escape }}</span>
+                  {% endif %}
+
+                  {% if item.description != blank %}
+                  <div class="item--description">{{ item.description }}</div>
+                  {% endif %}
+                </td>
+
+                <td class="item">
+                  {% for person in item.assignments %}
+                  {{ person.name | escape }}<br />
+                  {% endfor %}
+                </td>
+              </tr>
+              {% endif %}
+              {% endunless %}
+              {% endfor %}
+
+              <tr>
+                {% for time in plan.plan_times %}
+                {% if show_both_times == true or forloop.index == 2 or plan.plan_times.size == 1 %}
+                <td class="time item" style="border-top: solid 2px black">&nbsp;</td>
+                {% endif %}
+                {% endfor %}
+                <td style="border-top: solid 2px black">&nbsp;</td>
+                <td style="border-top: solid 2px black">&nbsp;</td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+{% assign has_scripting_page = false %}
+{% for item in plan.items %}
+  {% for note in item.notes %}
+    {% if note.category_name == "Scripting" and note.note != blank %}
+      {% assign has_scripting_page = true %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% if has_scripting_page == true %}
+<section class="report-copy scripting-copy">
+<table width="100%">
+		<tr>
+			<td class="plan_dates" width="100%">{{ plan.dates }}</td>
+		</tr>
+	</table>
+
+	<table id="plan">
+		<tbody>
+			{% for item in plan.items %}
+			{% if item.item_type != 'Header' %}
+			{% assign has_scripting_note = false %}
+			{% for note in item.notes %}
+			{% if note.category_name == "Scripting" and note.note != blank %}
+			{% assign has_scripting_note = true %}
+			{% endif %}
+			{% endfor %}
+
+			{% if has_scripting_note == true %}
+			<tr class="item {% cycle 'odd', 'even' %}">
+				<td class="item {% if item.song %}song{% endif %}">
+					<span class="item_title">{{ item.title }}</span>
+					{% assign item_leaders = "" %}
+					{% for assignment in item.assignments %}
+					{% assign team_member_assigned = assignment.team_member_assigned.name | default:
+					assignment.team_member_assigned.full_name | default: assignment.team_member_assigned | default:
+					assignment.person.name | default: assignment.person.full_name | default: assignment.name %}
+					{% assign team_position_name = assignment.team_position.name | default: assignment.position.name |
+					default: assignment.assignable.name | default: assignment.team_position | default:
+					assignment.position %}
+					{% assign leader_display = team_member_assigned | default: team_position_name | default: assignment
+					%}
+					{% if leader_display != blank %}
+					{% if item_leaders != "" %}{% assign item_leaders = item_leaders | append: ", " %}{% endif %}
+					{% assign item_leaders = item_leaders | append: leader_display %}
+					{% endif %}
+					{% endfor %}
+					{% if item_leaders == "" %}
+					{% assign team_member_assigned = item.team_member_assigned.name | default:
+					item.team_member_assigned.full_name | default: item.team_member_assigned %}
+					{% assign team_position_name = item.team_position.name | default: item.team_position %}
+					{% assign leader_display = team_member_assigned | default: team_position_name %}
+					{% if leader_display != blank %}{% assign item_leaders = leader_display %}{% endif %}
+					{% endif %}
+					{% if item_leaders != "" %}<div class="item_leader">{{ item_leaders }}</div>{% endif %}
+					<pre class="description">{{ item.description }}</pre>
+					<pre class="description">{{ item.details }}</pre>
+				</td>
+				<td class="item">
+					{% for note in item.notes %}
+					{% if note.category_name == "Scripting" and note.note != blank %}
+					<pre class="description">{{ note.note }}</pre>{% endif %}
+					{% endfor %}
+				</td>
+			</tr>
+			{% endif %}
+			{% endif %}
+			{% endfor %}
+		</tbody>
+	</table>
+</section>
+<section class="report-copy scripting-copy">
+<table width="100%">
+		<tr>
+			<td class="plan_dates" width="100%">{{ plan.dates }}</td>
+		</tr>
+	</table>
+
+	<table id="plan">
+		<tbody>
+			{% for item in plan.items %}
+			{% if item.item_type != 'Header' %}
+			{% assign has_scripting_note = false %}
+			{% for note in item.notes %}
+			{% if note.category_name == "Scripting" and note.note != blank %}
+			{% assign has_scripting_note = true %}
+			{% endif %}
+			{% endfor %}
+
+			{% if has_scripting_note == true %}
+			<tr class="item {% cycle 'odd', 'even' %}">
+				<td class="item {% if item.song %}song{% endif %}">
+					<span class="item_title">{{ item.title }}</span>
+					{% assign item_leaders = "" %}
+					{% for assignment in item.assignments %}
+					{% assign team_member_assigned = assignment.team_member_assigned.name | default:
+					assignment.team_member_assigned.full_name | default: assignment.team_member_assigned | default:
+					assignment.person.name | default: assignment.person.full_name | default: assignment.name %}
+					{% assign team_position_name = assignment.team_position.name | default: assignment.position.name |
+					default: assignment.assignable.name | default: assignment.team_position | default:
+					assignment.position %}
+					{% assign leader_display = team_member_assigned | default: team_position_name | default: assignment
+					%}
+					{% if leader_display != blank %}
+					{% if item_leaders != "" %}{% assign item_leaders = item_leaders | append: ", " %}{% endif %}
+					{% assign item_leaders = item_leaders | append: leader_display %}
+					{% endif %}
+					{% endfor %}
+					{% if item_leaders == "" %}
+					{% assign team_member_assigned = item.team_member_assigned.name | default:
+					item.team_member_assigned.full_name | default: item.team_member_assigned %}
+					{% assign team_position_name = item.team_position.name | default: item.team_position %}
+					{% assign leader_display = team_member_assigned | default: team_position_name %}
+					{% if leader_display != blank %}{% assign item_leaders = leader_display %}{% endif %}
+					{% endif %}
+					{% if item_leaders != "" %}<div class="item_leader">{{ item_leaders }}</div>{% endif %}
+					<pre class="description">{{ item.description }}</pre>
+					<pre class="description">{{ item.details }}</pre>
+				</td>
+				<td class="item">
+					{% for note in item.notes %}
+					{% if note.category_name == "Scripting" and note.note != blank %}
+					<pre class="description">{{ note.note }}</pre>{% endif %}
+					{% endfor %}
+				</td>
+			</tr>
+			{% endif %}
+			{% endif %}
+			{% endfor %}
+		</tbody>
+	</table>
+</section>
+<section class="report-copy scripting-copy">
+<table width="100%">
+		<tr>
+			<td class="plan_dates" width="100%">{{ plan.dates }}</td>
+		</tr>
+	</table>
+
+	<table id="plan">
+		<tbody>
+			{% for item in plan.items %}
+			{% if item.item_type != 'Header' %}
+			{% assign has_scripting_note = false %}
+			{% for note in item.notes %}
+			{% if note.category_name == "Scripting" and note.note != blank %}
+			{% assign has_scripting_note = true %}
+			{% endif %}
+			{% endfor %}
+
+			{% if has_scripting_note == true %}
+			<tr class="item {% cycle 'odd', 'even' %}">
+				<td class="item {% if item.song %}song{% endif %}">
+					<span class="item_title">{{ item.title }}</span>
+					{% assign item_leaders = "" %}
+					{% for assignment in item.assignments %}
+					{% assign team_member_assigned = assignment.team_member_assigned.name | default:
+					assignment.team_member_assigned.full_name | default: assignment.team_member_assigned | default:
+					assignment.person.name | default: assignment.person.full_name | default: assignment.name %}
+					{% assign team_position_name = assignment.team_position.name | default: assignment.position.name |
+					default: assignment.assignable.name | default: assignment.team_position | default:
+					assignment.position %}
+					{% assign leader_display = team_member_assigned | default: team_position_name | default: assignment
+					%}
+					{% if leader_display != blank %}
+					{% if item_leaders != "" %}{% assign item_leaders = item_leaders | append: ", " %}{% endif %}
+					{% assign item_leaders = item_leaders | append: leader_display %}
+					{% endif %}
+					{% endfor %}
+					{% if item_leaders == "" %}
+					{% assign team_member_assigned = item.team_member_assigned.name | default:
+					item.team_member_assigned.full_name | default: item.team_member_assigned %}
+					{% assign team_position_name = item.team_position.name | default: item.team_position %}
+					{% assign leader_display = team_member_assigned | default: team_position_name %}
+					{% if leader_display != blank %}{% assign item_leaders = leader_display %}{% endif %}
+					{% endif %}
+					{% if item_leaders != "" %}<div class="item_leader">{{ item_leaders }}</div>{% endif %}
+					<pre class="description">{{ item.description }}</pre>
+					<pre class="description">{{ item.details }}</pre>
+				</td>
+				<td class="item">
+					{% for note in item.notes %}
+					{% if note.category_name == "Scripting" and note.note != blank %}
+					<pre class="description">{{ note.note }}</pre>{% endif %}
+					{% endfor %}
+				</td>
+			</tr>
+			{% endif %}
+			{% endif %}
+			{% endfor %}
+		</tbody>
+	</table>
+</section>
+{% endif %}
+
+</body>
+</html>

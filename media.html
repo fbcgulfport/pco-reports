@@ -1,0 +1,340 @@
+<html>
+
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <title>{{ plan.service_type.name | escape }}{% if plan.name != blank %}:: {{ plan.name | escape }}{% endif %}</title>
+
+  <style type="text/css">
+    body,
+    div,
+    table,
+    td,
+    th {
+      font-family: VHelvetica, Arial, Verdana;
+      font-size: 14pt;
+    }
+
+    @page {
+      size: US-Letter Landscape;
+      margin: 0.5in;
+    }
+
+    body {
+      padding: 0;
+      margin: 0;
+    }
+
+    table#plan {
+      width: 100%;
+      border-top: solid 3px black;
+      border-bottom: solid 3px black;
+      padding: 0;
+      border-collapse: collapse;
+    }
+
+    table#plan th {
+      vertical-align: bottom;
+      border-bottom: solid 2px black;
+    }
+
+    table#plan td {
+      border-bottom: solid 1px #999999;
+      border-right: dashed 1px rgba(0, 0, 0, 0.18);
+      padding: 5px;
+      vertical-align: top;
+    }
+
+    table#plan th {
+      border-right: dashed 1px rgba(0, 0, 0, 0.18);
+    }
+
+    table#plan td:last-child,
+    table#plan th:last-child {
+      border-right: none;
+    }
+
+    table#plan .time {
+      width: 60px;
+      text-align: center;
+      padding: 5px;
+    }
+
+    table#plan .length {
+      width: 55px;
+      text-align: center;
+      padding: 5px 2px;
+    }
+
+    table#plan .header {
+      padding: 4px 10px;
+      font-weight: bold;
+      height: 20px;
+      position: relative;
+      background-color: #626262;
+      color: white;
+    }
+
+    table#plan .header-wrapper {
+      page-break-after: avoid;
+      background-color: #626262;
+    }
+
+    table#plan .item {
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    table#plan .item .item--description {
+      font-size: 0.9em;
+      font-weight: normal;
+      white-space: pre-wrap;
+    }
+
+    table#plan .item .item--description.break--all {
+      word-break: break-all;
+    }
+
+    table#plan .odd {
+      background-color: #DDD;
+    }
+
+    table#header {
+      width: 100%;
+      border: none;
+      padding: 0;
+      border-collapse: collapse;
+    }
+
+    table#header td {
+      padding: 5px;
+      vertical-align: top;
+    }
+
+    H1 {
+      text-align: center;
+      padding: 0;
+      margin: 0;
+      font-size: 2.8em;
+    }
+
+    ul,
+    ol {
+      text-indent: 0;
+      margin-left: 18px;
+    }
+
+    .ministry_title {
+      font-size: 2.8em;
+      font-weight: bold;
+      text-align: center;
+      border-bottom: dashed 1px black;
+    }
+
+    .plan_dates {
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.4em;
+    }
+
+    .plan_person {
+      width: 130px;
+      font-size: 0.9em;
+      display: inline;
+    }
+
+    .stage-container {
+      break-inside: avoid;
+    }
+
+    .plan_item,
+    .plan_media,
+    .plan_song {
+      break-inside: auto;
+    }
+
+    table#plan .header {
+      background-color: #D7E2EA;
+      border-bottom: 2px solid #25334D;
+      color: black;
+    }
+
+    .plan_song .item .title {
+      color: #3c4c8b;
+    }
+
+    .plan_media .item .title {
+      color: #3C8B4F;
+    }
+
+    table#plan td {
+      border-bottom: solid #DDD 1px;
+    }
+
+    table#plan .odd {
+      background-color: #eee;
+    }
+
+    table#plan th {
+      vertical-align: bottom;
+      border-bottom: solid 1px black;
+    }
+
+    table#plan {
+      border-top: none;
+      border-bottom: none;
+    }
+
+    table#plan .write_notes {
+      width: 320px;
+      min-width: 320px;
+    }
+
+    table#plan td.write_notes {
+      height: 64px;
+    }
+  </style>
+</head>
+
+<body>
+  <table width="100%">
+    <tbody>
+      <tr>
+        <td colspan="3" class="ministry_title">{{ plan.service_type.name | escape }}</td>
+      </tr>
+      <tr>
+        <td colspan="3" class="plan_dates">{{ plan.dates | escape }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table>
+    <tbody>
+      {% for note in plan.notes %}
+      {% if note.category_name == "Focus Points" or note.category_name == "Mic Assignments" %}
+      <tr>
+        <td valign="top"><strong>{{ note.category_name | escape }}:</strong></td>
+        <td>{{ note.note }}</td>
+      </tr>
+      {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <br />
+
+  <table id="plan">
+    <thead>
+      <tr>
+        {% for time in plan.plan_times %}
+        <th class="time">{{ time.starts_at | date: "%m/%d" }}<br />{{ time.starts_at | date: "%l:%M%P" }}</th>
+        {% endfor %}
+        <th></th>
+        <th align="left">Leader</th>
+        <th align="left" class="write_notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% assign plan_column_count = plan.plan_times.size | plus: 3 %}
+
+      {% for item in plan.items %}
+      {% if item.item_type == "Header" %}
+      <tr class="header-wrapper">
+        <td colspan="{{ plan_column_count }}" class="header">
+          {{ item.title | escape }}
+        </td>
+      </tr>
+      {% else %}
+      <tr class="{% cycle 'even', 'odd' %} plan_{{ item.item_type | downcase }}">
+        {% for time in plan.plan_times %}
+        <td class="time item">
+          {% for item_time in item.times %}
+          {% if item_time.time_id == time.id and item_time.excluded? != true %}
+          {{ item_time.actual_time | date: "%l:%M:%S%P" }}
+          {% endif %}
+          {% endfor %}
+        </td>
+        {% endfor %}
+
+        <td class="item">
+          {% if item.item_type == "Song" %}
+          <span class="title" style="font-weight: bold; font-style:italic;">{{ item.title | escape }}</span>
+          {% else %}
+          <span class="title" style="font-weight: bold; ">{{ item.title | escape }}</span>
+          {% endif %}
+
+          {% if item.description != blank %}
+          <div class="item--description">{{ item.description }}</div>
+          {% endif %}
+        </td>
+
+        <td class="item">
+          {% for person in item.assignments %}
+          {{ person.name | escape }}<br />
+          {% endfor %}
+        </td>
+
+        <td class="item write_notes">&nbsp;</td>
+      </tr>
+      {% endif %}
+      {% endfor %}
+
+      <tr>
+        {% for time in plan.plan_times %}
+        <td class="time item" style="border-top: solid 2px black">&nbsp;</td>
+        {% endfor %}
+        <td style="border-top: solid 2px black">&nbsp;</td>
+        <td style="border-top: solid 2px black">&nbsp;</td>
+        <td class="item write_notes" style="border-top: solid 2px black">&nbsp;</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table>
+    <tbody>
+      <tr>
+        <td style="padding-left: 10px;" valign="top">
+          {% assign last_category = '' %}
+          {% assign current_position = '' %}
+
+          {% for plan_person in plan.plan_people_not_declined %}
+          {% assign category_name = plan_person.category.name | default: plan_person.team.name %}
+          {% assign category_id = plan_person.category.id | default: plan_person.team.id %}
+          {% assign show_person = false %}
+          {% if category_name == "Band" or category_name == "Worship Singers" or category_name contains "Media" or category_name contains "Speakers" %}
+          {% assign show_person = true %}
+          {% endif %}
+
+          {% if show_person %}
+          {% if last_category != category_id %}
+          {% if current_position != '' %}</div>{% endif %}
+          <div
+            style="clear: both; border-bottom: solid 1px lightgrey; margin-top: 10px; font-weight: bold; font-size: 1.2em; width: 100%;">
+            {{ category_name | escape }}
+          </div>
+          {% assign current_position = '' %}
+          {% endif %}
+
+          {% assign last_category = category_id %}
+
+          {% if current_position != plan_person.position %}
+          {% if current_position != '' %}</div>{% endif %}
+          <div style="display: inline-block; width: 170px; vertical-align: top; margin-bottom: 5px;">
+            <div style="font-size: 0.9em; font-weight: bold;">{{ plan_person.position | escape }}</div>
+          {% endif %}
+
+            <div class="plan_person">
+              {{ plan_person.person.name | escape }}{% if plan_person.status == 'U' %}&nbsp;<span class="icon-question">?</span>{% endif %}
+              <div style="font-size: 0.9em">{{ plan_person.notes }}</div>
+            </div>
+
+          {% assign current_position = plan_person.position %}
+          {% endif %}
+          {% endfor %}
+          {% if current_position != '' %}</div>{% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+
+</html>
