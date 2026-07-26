@@ -1,0 +1,307 @@
+<html>
+
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <title>{{ plan.service_type.name | escape }}{% if plan.name != blank %}:: {{ plan.name | escape }}{% endif %}:: Service Times</title>
+
+  <style type="text/css">
+    body,
+    div,
+    table,
+    td,
+    th {
+      font-family: VHelvetica, Arial, Verdana;
+      font-size: 11pt;
+    }
+
+    @page {
+      size: US-Letter Landscape;
+      margin: 0;
+    }
+
+    body {
+      padding: 0.35in;
+      margin: 0;
+    }
+
+    table {
+      border-collapse: collapse;
+    }
+
+    .report_title {
+      font-size: 1.7em;
+      font-weight: bold;
+      text-align: center;
+      border-bottom: dashed 1px black;
+    }
+
+    .report_subtitle {
+      padding-top: 4px;
+      text-align: center;
+      color: #4f5f72;
+      font-size: 0.95em;
+    }
+
+    .summary {
+      width: 100%;
+      margin: 12px 0 14px;
+    }
+
+    .summary td,
+    .summary th {
+      padding: 5px 8px;
+      border-bottom: solid #DDD 1px;
+      text-align: center;
+    }
+
+    .summary th {
+      border-bottom: solid 1px black;
+      color: #25334D;
+      font-weight: bold;
+    }
+
+    table#plan {
+      width: 100%;
+      padding: 0;
+      border-collapse: collapse;
+      border-top: none;
+      border-bottom: none;
+    }
+
+    table#plan thead {
+      display: table-header-group;
+    }
+
+    table#plan th {
+      vertical-align: bottom;
+      border-bottom: solid 1px black;
+      border-right: dashed 1px rgba(0, 0, 0, 0.18);
+      padding: 5px;
+      text-align: center;
+    }
+
+    table#plan td {
+      border-bottom: solid #DDD 1px;
+      border-right: dashed 1px rgba(0, 0, 0, 0.18);
+      padding: 5px;
+      vertical-align: top;
+    }
+
+    table#plan td:last-child,
+    table#plan th:last-child {
+      border-right: none;
+    }
+
+    table#plan .service_heading {
+      background-color: #D7E2EA;
+      color: #25334D;
+      border-bottom: 2px solid #25334D;
+      font-weight: bold;
+    }
+
+    table#plan .service_start {
+      border-left: 4px double #25334D;
+    }
+
+    table#plan .subhead {
+      font-size: 0.82em;
+      color: #4f5f72;
+      white-space: nowrap;
+    }
+
+    table#plan .element {
+      width: 28%;
+      text-align: left;
+    }
+
+    table#plan .time,
+    table#plan .length,
+    table#plan .difference {
+      width: 58px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    table#plan .item {
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    table#plan .title {
+      font-weight: bold;
+    }
+
+    table#plan .item--description {
+      font-size: 0.86em;
+      font-weight: normal;
+      white-space: pre-wrap;
+      color: #333;
+    }
+
+    table#plan .header {
+      padding: 4px 10px;
+      font-weight: bold;
+      height: 20px;
+      position: relative;
+      background-color: #D7E2EA;
+      border-bottom: 2px solid #25334D;
+      color: black;
+    }
+
+    table#plan .header-wrapper {
+      page-break-after: avoid;
+      background-color: #D7E2EA;
+    }
+
+    table#plan .odd {
+      background-color: #eee;
+    }
+
+    table#plan .plan_song .title {
+      color: #3c4c8b;
+      font-style: italic;
+    }
+
+    table#plan .plan_media .title {
+      color: #3C8B4F;
+    }
+
+    table#plan tfoot th,
+    table#plan tfoot td {
+      padding: 6px 5px;
+      border-top: 2px solid #25334D;
+      border-bottom: none;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .over {
+      color: #b3261e;
+      font-weight: bold;
+    }
+
+    .muted {
+      color: #777;
+      font-weight: normal;
+    }
+  </style>
+</head>
+
+<body>
+  <table width="100%">
+    <tbody>
+      <tr>
+        <td colspan="3" class="report_title">{{ plan.dates | escape }}</td>
+      </tr>
+      <tr>
+        <td colspan="3" class="report_subtitle">
+          Sunday Service Time Report{% if plan.name != blank %} · {{ plan.name | escape }}{% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table class="summary">
+    <thead>
+      <tr>
+        <th>Service</th>
+        <th>Scheduled Start</th>
+        <th>Recorded Start</th>
+        <th>Scheduled Length</th>
+        <th>Recorded Length</th>
+        <th>Difference</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for time in plan.plan_times %}
+      <tr>
+        <td>{% if time.name != blank %}{{ time.name | escape }}{% else %}{{ time.starts_at | date: "%l:%M%P" }}{% endif %}</td>
+        <td>{{ time.starts_at | date: "%l:%M:%S%P" }}</td>
+        <td>{% if time.actual_start != blank %}{{ time.actual_start | date: "%l:%M:%S%P" }}{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td>{{ time.length }}</td>
+        <td>{% if time.actual_length != blank %}<span class="{% if time.over? %}over{% endif %}">{{ time.actual_length }}</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td>{% if time.difference != blank %}<span class="{% if time.over? %}over{% endif %}">{{ time.difference }}</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% assign service_column_count = plan.plan_times.size | times: 5 %}
+  {% assign plan_column_count = service_column_count | plus: 1 %}
+  {% assign post_service_title = '' %}
+
+  <table id="plan">
+    <thead>
+      <tr>
+        <th rowspan="2" class="element">Element</th>
+        {% for time in plan.plan_times %}
+        <th colspan="5" class="service_heading service_start">{{ time.starts_at | date: "%m/%d" }} · {{ time.starts_at | date: "%l:%M:%S%P" }}</th>
+        {% endfor %}
+      </tr>
+      <tr>
+        {% for time in plan.plan_times %}
+        <th class="subhead time service_start">Scheduled Start</th>
+        <th class="subhead time">Recorded Start</th>
+        <th class="subhead length">Planned</th>
+        <th class="subhead length">Recorded</th>
+        <th class="subhead difference">+/−</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in plan.items %}
+      {% if item.title == "Pre-Service Triggers" %}
+      {% else %}
+      {% if item.item_type == "Header" %}
+      <tr class="header-wrapper">
+        <td colspan="{{ plan_column_count }}" class="header">{{ item.title | escape }}</td>
+      </tr>
+      {% else %}
+      <tr class="{% cycle 'even', 'odd' %} plan_{{ item.item_type | downcase }}">
+        <td class="item element">
+          <span class="title">{{ item.title | escape }}</span>
+          {% if item.description != blank %}
+          <div class="item--description">{{ item.description }}</div>
+          {% endif %}
+        </td>
+        {% for time in plan.plan_times %}
+        {% assign item_time_found = false %}
+        {% for item_time in item.times %}
+        {% if item_time.time_id == time.id and item_time.excluded? != true %}
+        {% assign item_time_found = true %}
+        <td class="item time service_start">{{ item_time.planned_time | date: "%l:%M:%S%P" }}</td>
+        <td class="item time">{% if item_time.actual_start != blank %}<span class="{% if item_time.over? %}over{% endif %}">{{ item_time.actual_start | date: "%l:%M:%S%P" }}</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td class="item length">{{ item.length }}</td>
+        <td class="item length">{% if item_time.actual_length != blank %}<span class="{% if item_time.over? %}over{% endif %}">{{ item_time.actual_length }}</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td class="item difference">{% if item_time.difference != blank %}<span class="{% if item_time.over? %}over{% endif %}">{{ item_time.difference }}</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+        {% endif %}
+        {% endfor %}
+        {% unless item_time_found %}
+        <td class="item time muted service_start">—</td>
+        <td class="item time muted">—</td>
+        <td class="item length muted">—</td>
+        <td class="item length muted">—</td>
+        <td class="item difference muted">—</td>
+        {% endunless %}
+        {% endfor %}
+      </tr>
+      {% endif %}
+      {% endif %}
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th class="element">Service Totals</th>
+        {% for time in plan.plan_times %}
+        <th class="time service_start">{{ time.ends_at | date: "%l:%M:%S%P" }}</th>
+        <th class="time">{% if time.actual_end != blank %}<span class="{% if time.over? %}over{% endif %}">{{ time.actual_end | date: "%l:%M:%S%P" }}</span>{% else %}<span class="muted">—</span>{% endif %}</th>
+        <th class="length">{{ time.length }}</th>
+        <th class="length">{% if time.actual_length != blank %}<span class="{% if time.over? %}over{% endif %}">{{ time.actual_length }}</span>{% else %}<span class="muted">—</span>{% endif %}</th>
+        <th class="difference">{% if time.difference != blank %}<span class="{% if time.over? %}over{% endif %}">{{ time.difference }}</span>{% else %}<span class="muted">—</span>{% endif %}</th>
+        {% endfor %}
+      </tr>
+    </tfoot>
+  </table>
+</body>
+
+</html>
